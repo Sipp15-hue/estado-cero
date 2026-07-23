@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ESTADO CERO: El último en salir que apague la luz</title>
+    <!-- Sepia Industrial Widescreen & Mobile Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Vignette Overlay -->
+    <div class="bg-vignette"></div>
+
+    <main class="app-container">
+
+        <!-- ====================================================
+             ETAPA 1: PANTALLA DE TÍTULO (PANORÁMICA 16:9 / 9:16 MÓVIL)
+             ==================================================== -->
+        <section id="stage-1" class="stage active">
+            <div class="title-widescreen-card">
+                <!-- Regional Map Background Graphic -->
+                <div class="map-background-graphic">
+                    <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                        <path d="M20,60 Q80,20 150,50 T300,40 T450,80" fill="none" stroke="#c9a050" stroke-width="2" stroke-dasharray="4 4" opacity="0.6"/>
+                        <circle cx="80" cy="40" r="5" fill="#a32222"/>
+                        <circle cx="220" cy="45" r="4" fill="#c9a050"/>
+                        <circle cx="380" cy="70" r="6" fill="#1c3b5e"/>
+                        <text x="90" y="44" font-family="monospace" font-size="10" fill="#3b3228">ZONA FRONTERIZA</text>
+                        <text x="230" y="49" font-family="monospace" font-size="10" fill="#3b3228">CAPITAL INTERINA</text>
+                        <text x="390" y="74" font-family="monospace" font-size="10" fill="#3b3228">BARRACONES SUR</text>
+                    </svg>
+                </div>
+
+                <div class="stamp-badge stamp-classified">DECISIÓN GEOPOLÍTICA</div>
+                <h1 class="official-title">ESTADO CERO</h1>
+                <p class="official-subtitle">El último en salir que apague la luz</p>
+                
+                <p class="tagline">
+                    Simulador de Transición Geopolítica y Supervivencia del Estado.<br>
+                    <strong>Diseña planes de acción estratégicos en la mesa de decisiones para intentar mantener la soberanía durante 5 años de crisis.</strong>
+                </p>
+
+                <button id="btn-start" class="btn-stamp btn-gold">
+                    INGRESAR AL DESPACHO MINISTERIAL
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             ETAPA 2: PORTADA DE PERIÓDICO HISTÓRICO
+             ==================================================== -->
+        <section id="stage-2" class="stage hidden">
+            <div class="newspaper-card">
+                <div class="newspaper-header">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <span class="stamp-badge stamp-classified">EDICIÓN EXTRAORDINARIA</span>
+                        <h2 style="font-family: var(--font-serif-headline); font-size: 1.8rem;">EL DIARIO NACIONAL</h2>
+                        <span style="font-family: var(--font-official); font-size:0.8rem;">PRECIO: 50,000 BOLÍVARES</span>
+                    </div>
+                    <div class="newspaper-meta">
+                        <span>AÑO LVIII - N° 21.409</span>
+                        <span>CAPITAL INTERINA, VIERNES DE EMERGENCIA</span>
+                        <span>CIRCULACIÓN NACIONAL</span>
+                    </div>
+                </div>
+
+                <h1 class="newspaper-main-title">¡RENUNCIA EL GOBIERNO! ASUME LA JUNTA DE TRANSICIÓN</h1>
+                <p class="newspaper-sub-headline">Las reservas del Banco Central rozan el cero absoluto mientras los cuarteles exigen garantías y el descontento popular se propaga en las calles.</p>
+
+                <div class="newspaper-columns">
+                    <div>
+                        <p style="margin-bottom: 12px;">
+                            <strong>CAPITAL INTERINA.</strong> Tras semanas de parálisis institucional y suspensión de pagos, la presidencia anterior ha abandonado el Palacio Ejecutivo. Un gabinete interino de emergencia tomará las riendas del poder con el objetivo de redactar y ejecutar planes de acción geopolítica inmediatos.
+                        </p>
+                        <p>
+                            El nuevo mandatario asumirá un país acorralado por la inflación, el desabastecimiento y el inminente riesgo de un cuartelazo militar. "Cada decisión tomada en el despacho ministerial comprometerá el futuro de la nación por semanas", advierten analistas locales.
+                        </p>
+                    </div>
+
+                    <div class="newspaper-pic-box">
+                        <div class="pic-graphic">🏛️</div>
+                        <p class="newspaper-caption">Fachada del Ministerio de Control e Infraestructura tras la sesión de emergencia.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: right; border-top: 2px solid #1a1612; padding-top: 18px;">
+                    <button id="btn-intro-continue" class="btn-stamp btn-block-mobile">
+                        ASUMIR EL DESPACHO Y FIRMAR MANDATO
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             ETAPA 3: CREACIÓN DE MANDATO Y ELECCIÓN DE PARTIDO
+             ==================================================== -->
+        <section id="stage-3" class="stage hidden">
+            <div class="form-card">
+                <h2 class="official-title" style="font-size: 1.6rem; text-align: left;">REGISTRO DE LA JUNTA DE TRANSICIÓN</h2>
+                <p style="font-size: 0.85rem; color: #544738; margin-bottom: 20px;">Define la identidad del mandatario en los archivos del Estado.</p>
+
+                <!-- Sarcastic Error Alert -->
+                <div id="sarcastic-alert" class="alert-box hidden">
+                    <div style="font-size:1.8rem;">⚠️</div>
+                    <div>
+                        <h4 id="alert-title" style="font-family:var(--font-stamp); color:var(--stamp-red);">CENSURA DE ARCHIVO</h4>
+                        <p id="alert-message" style="font-size:0.9rem; color:#2b1212;"></p>
+                    </div>
+                </div>
+
+                <form id="setup-form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="input-president">Nombre del Presidente / Líder Interino</label>
+                        <input type="text" id="input-president" class="official-input" placeholder="Ej: Comandante Alexis Rivas" autocomplete="off" maxlength="32">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="input-party">Nombre del Partido / Movimiento</label>
+                        <input type="text" id="input-party" class="official-input" placeholder="Ej: Frente de Salvación Nacional" autocomplete="off" maxlength="40">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Escarapela Político-Ideológica</label>
+                        <p style="font-size: 0.8rem; color: #544738; margin-bottom: 10px;">Opciones de tendencia gubernamental con modificadores pasivos:</p>
+                        
+                        <div class="color-picker-grid">
+                            <button type="button" class="color-opt active" data-color="rojo" style="--c:#a32222;">
+                                <span class="color-swatch"></span>
+                                <span class="color-name">Rojo Rojito</span>
+                                <span class="color-trait">+Lealtad Militar / -Caja</span>
+                            </button>
+                            <button type="button" class="color-opt" data-color="azul" style="--c:#1c3b5e;">
+                                <span class="color-swatch"></span>
+                                <span class="color-name">Azul Tecnócrata</span>
+                                <span class="color-trait">+Caja / -Estabilidad</span>
+                            </button>
+                            <button type="button" class="color-opt" data-color="negro" style="--c:#33373b;">
+                                <span class="color-swatch"></span>
+                                <span class="color-name">Negro Austero</span>
+                                <span class="color-trait">-Inflación / -Lealtad</span>
+                            </button>
+                            <button type="button" class="color-opt" data-color="blanco" style="--c:#e6dfd1;">
+                                <span class="color-swatch"></span>
+                                <span class="color-name">Blanco Conciso</span>
+                                <span class="color-trait">+Estabilidad / +Inflación</span>
+                            </button>
+                            <button type="button" class="color-opt" data-color="rosado" style="--c:#b85c7a;">
+                                <span class="color-swatch"></span>
+                                <span class="color-name">Rosado Populista</span>
+                                <span class="color-trait">+Estabilidad / +Lealtad</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-submit-mandate" class="btn-stamp btn-block btn-gold">
+                        CONTINUAR AL DISCURSO INAUGURAL
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             ETAPA 3-SPEECH: CADENA NACIONAL - PRIMER DISCURSO INAUGURAL
+             (LAYOUT SIMULTÁNEO DE 2 COLUMNAS / APILADO MÓVIL EN 1 COLUMNA)
+             ==================================================== -->
+        <section id="stage-3-speech" class="stage hidden">
+            <div class="speech-card">
+                <div class="speech-header">
+                    <div>
+                        <span class="stamp-badge stamp-blue">CADENA NACIONAL</span>
+                        <h2 style="font-family: var(--font-typewriter); font-size: 1.5rem; margin-top: 4px;">DISCURSO DE TOMA DE POSESIÓN</h2>
+                    </div>
+                </div>
+
+                <div class="speech-stage-grid">
+                    <!-- Left Column: Didactical Guide Cards (ALWAYS VISIBLE) -->
+                    <div class="speech-guide-col">
+                        <div class="guide-card-item">
+                            <h5>1. 🏛️ ORIGEN SOCIAL</h5>
+                            <p>¿De dónde vienes? (¿Eres un aristócrata, vienes de abajo, clase media o un extranjero nacionalizado?).</p>
+                        </div>
+                        <div class="guide-card-item">
+                            <h5>2. 📢 ESTRATEGIA DISCURSIVA</h5>
+                            <p>¿Vas a prometer cosas que no sabes si puedes cumplir o mantendrás un discurso realista? ¿Vas a unificar al país o polarizarás?</p>
+                        </div>
+                        <div class="guide-card-item">
+                            <h5>3. 🪖 CRISIS MILITAR INICIAL</h5>
+                            <p>¿Qué harás con los mandos militares y funcionarios públicos heredados? (¿Purga, conciliación, enjuiciamiento cívico o intervención?).</p>
+                        </div>
+                        <div class="guide-card-item">
+                            <h5>4. 📜 POSTURA IDEOLÓGICA Y FILOSÓFICA</h5>
+                            <p>Expresa con cuál corriente o visión política te identificas más.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Vintage Bakelite Radio Panel & Speech Textarea -->
+                    <div class="speech-input-col">
+                        <!-- Radio Transmisor Analógico Militar -->
+                        <div class="bakelite-radio-panel">
+                            <div class="radio-top-bar">
+                                <div class="radio-title-box">
+                                    <span id="led-radio-speech" class="led-indicator"></span>
+                                    <span>RADIO TRANSMISOR N° 04</span>
+                                </div>
+                                <button type="button" id="btn-toggle-radio-speech" class="radio-toggle-btn">
+                                    <span>📻</span> TRANSMITIR / CORTE
+                                </button>
+                            </div>
+
+                            <!-- Radio Frequency Wave Spectrum Canvas -->
+                            <div class="radio-spectrum-box">
+                                <canvas id="radio-spectrum-speech" class="radio-spectrum-canvas"></canvas>
+                            </div>
+
+                            <!-- Pause & Resume Banner Notification -->
+                            <div id="pause-banner-speech" class="pause-resume-banner hidden">
+                                <span>⚠️ Transmisión en pausa. Presiona [Reanudar] para continuar.</span>
+                                <button type="button" id="btn-resume-speech" class="btn-resume-speech">🎙️ Reanudar</button>
+                            </div>
+                        </div>
+
+                        <!-- Speech Paper Container -->
+                        <div class="speech-paper-container">
+                            <textarea id="input-speech-text" class="speech-textarea" placeholder="Redacta o transmite con la radio el primer discurso de tu mandato..."></textarea>
+                            
+                            <!-- Live Word & Character Counter -->
+                            <div class="live-counter-bar">
+                                <span>Palabras: <strong id="speech-word-count">0</strong></span>
+                                <span>Caracteres: <strong id="speech-char-count">0</strong></span>
+                            </div>
+                        </div>
+
+                        <button id="btn-submit-speech" class="btn-stamp btn-gold btn-block">
+                            EMITIR DISCURSO Y ASUMIR MANDATO
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             ETAPA 4: DESPACHO MINISTERIAL (LAYOUT PANORÁMICO 16:9 / 9:16 MÓVIL)
+             ==================================================== -->
+        <section id="stage-4" class="stage hidden">
+            <!-- Widescreen Header Status Bar -->
+            <header class="game-header">
+                <div class="header-left">
+                    <span class="party-badge-flag" id="hud-party-dot"></span>
+                    <div>
+                        <div class="president-title" id="hud-president-name">PRESIDENTE</div>
+                        <div class="party-title-sub" id="hud-party-name">PARTIDO</div>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <div class="time-counter">
+                        SEMANA <span id="hud-week">1</span> | MES <span id="hud-month">1</span> / AÑO <span id="hud-year">1</span> <small>(de 5)</small>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="hud-progress-fill" style="width: 0.4%;"></div>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <span>MESA DE DECISIONES ACTIVA</span>
+                </div>
+            </header>
+
+            <div class="widescreen-desk-grid">
+                <!-- Left Sidebar Status Indicators, Time Control & Eagle Action (2x2 Grid in Mobile) -->
+                <div class="sidebar-panel">
+                    <div class="mobile-stats-grid">
+                        <!-- Stat 1: Caja -->
+                        <div class="stat-card" id="card-caja">
+                            <div class="stat-header">
+                                <span class="stat-title">CAJA</span>
+                                <span>💵</span>
+                            </div>
+                            <div class="stat-value" id="val-caja">$100M</div>
+                            <div class="stat-meter">
+                                <div class="meter-bar" id="meter-caja" style="width: 50%;"></div>
+                            </div>
+                            <div class="stat-footer">Reservas bóveda</div>
+                        </div>
+
+                        <!-- Stat 2: Inflación -->
+                        <div class="stat-card" id="card-inflacion">
+                            <div class="stat-header">
+                                <span class="stat-title">INFLACIÓN</span>
+                                <span>📈</span>
+                            </div>
+                            <div class="stat-value" id="val-inflacion">85%</div>
+                            <div class="stat-meter">
+                                <div class="meter-bar danger-bar" id="meter-inflacion" style="width: 85%;"></div>
+                            </div>
+                            <div class="stat-footer">Pérdida valor</div>
+                        </div>
+
+                        <!-- Stat 3: Estabilidad Social -->
+                        <div class="stat-card" id="card-estabilidad">
+                            <div class="stat-header">
+                                <span class="stat-title">ESTABILIDAD</span>
+                                <span>🕊️</span>
+                            </div>
+                            <div class="stat-value" id="val-estabilidad">30%</div>
+                            <div class="stat-meter">
+                                <div class="meter-bar warning-bar" id="meter-estabilidad" style="width: 30%;"></div>
+                            </div>
+                            <div class="stat-footer">Paciencia pueblo</div>
+                        </div>
+
+                        <!-- Stat 4: Lealtad Militar -->
+                        <div class="stat-card critical-border" id="card-lealtad">
+                            <div class="stat-header">
+                                <span class="stat-title">LEALTAD</span>
+                                <span>🎖️</span>
+                                <span class="critical-tag" id="tag-critical-military">¡CRÍTICO!</span>
+                            </div>
+                            <div class="stat-value" id="val-lealtad">15%</div>
+                            <div class="stat-meter">
+                                <div class="meter-bar danger-bar" id="meter-lealtad" style="width: 15%;"></div>
+                            </div>
+                            <div class="stat-footer">Riesgo de golpe</div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Time Control Buttons -->
+                    <div class="time-control-group">
+                        <span class="group-title">⏱️ CONTROL DE TIEMPO</span>
+                        <div class="time-step-buttons">
+                            <button id="btn-step-1w" class="btn-time-step">+1 Semana</button>
+                            <button id="btn-step-1m" class="btn-time-step">+1 Mes (4 W)</button>
+                        </div>
+                    </div>
+
+                    <!-- Special Action Button: Call Eagle -->
+                    <button id="btn-call-eagle" class="btn-eagle-rescue">
+                        <span style="font-size: 1.3rem;">🦅</span>
+                        <span>LLAMAR AL ÁGUILA (Rescate Departamental)</span>
+                    </button>
+                </div>
+
+                <!-- Main Desk Area (Redacción de Planes y Decisiones) -->
+                <div>
+                    <div class="decree-workspace">
+                        <!-- Rubber Stamp Animated Graphic Overlay -->
+                        <div id="stamp-anim-overlay" class="stamp-overlay-anim">APROBADO</div>
+
+                        <div class="decree-header">
+                            <div class="decree-title-box">
+                                <h3>DESPACHO MINISTERIAL // PLANES Y DECISIONES GEOPOLÍTICAS</h3>
+                                <p style="font-size:0.8rem; color:#544738;">Redacta tu propuesta estratégica y solicítale a la Inteligencia del Estado el análisis previo.</p>
+                            </div>
+                            <button type="button" id="btn-toggle-radio-decree" class="radio-toggle-btn">
+                                <span>📻</span> TRANSMITIR PLAN
+                            </button>
+                        </div>
+
+                        <!-- Radio Panel for Decrees -->
+                        <div class="bakelite-radio-panel">
+                            <div class="radio-top-bar">
+                                <div class="radio-title-box">
+                                    <span id="led-radio-decree" class="led-indicator"></span>
+                                    <span>CANAL DE DECISIONES DE DESPACHO</span>
+                                </div>
+                            </div>
+                            <div class="radio-spectrum-box">
+                                <canvas id="radio-spectrum-decree" class="radio-spectrum-canvas"></canvas>
+                            </div>
+                            <div id="pause-banner-decree" class="pause-resume-banner hidden">
+                                <span>⚠️ Transmisión en pausa. Presiona [Reanudar] para continuar.</span>
+                                <button type="button" id="btn-resume-decree" class="btn-resume-speech">🎙️ Reanudar</button>
+                            </div>
+                        </div>
+
+                        <!-- Presets / Quick Suggestions -->
+                        <div class="preset-tags">
+                            <span style="font-size:0.75rem; color:#4a3e31; align-self:center;">Sugerencias rápidas:</span>
+                            <button type="button" class="btn-tag" data-preset="Bono extraordinario a los comandantes militares para asegurar su lealtad.">🎖️ Bono Militar</button>
+                            <button type="button" class="btn-tag" data-preset="Imprimir dinero masivamente para cubrir el déficit de caja.">💸 Emisión Monetaria</button>
+                            <button type="button" class="btn-tag" data-preset="Aumentar subsidios alimentarios para contener la protesta social.">🍞 Subsidios Populares</button>
+                            <button type="button" class="btn-tag" data-preset="Aplicar recortes fiscales agresivos y aumentar impuestos.">📉 Ajuste Fiscal</button>
+                            <button type="button" class="btn-tag" data-preset="Desplegar patrullas y policía militar para reprimir disturbios.">👮 Represión / Orden</button>
+                        </div>
+
+                        <!-- Main Decision Textarea Paper Box -->
+                        <div class="decree-paper-box">
+                            <textarea id="input-decree-text" class="decree-textarea" placeholder="Escribe aquí tu Plan de Acción o Decisión Geopolítica (ej: 'Aumentar sueldos a mandos militares e imponer límites a los precios alimentarios...')..."></textarea>
+                            <div class="live-counter-bar">
+                                <span>Palabras: <strong id="decree-word-count">0</strong></span>
+                                <span>Caracteres: <strong id="decree-char-count">0</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="stamp-action-bar">
+                            <button id="btn-analyze-plan" class="stamp-btn-main">
+                                ANALIZAR PLAN DE ACCIÓN
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gaceta Oficial / Log Panel -->
+                    <div class="log-panel">
+                        <div class="log-header">
+                            <span>📰 GACETA OFICIAL DEL MINISTERIO (BITÁCORA)</span>
+                            <button id="btn-clear-log" class="btn-mini">Limpiar</button>
+                        </div>
+                        <div class="log-content" id="game-log">
+                            <div class="log-entry">
+                                <span class="log-time">[SEMANA 1]</span> Discurso inaugural emitido. Redacta tu plan de acción y presiona 'ANALIZAR PLAN' para evaluar los riesgos.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================
+             MODAL DE EVALUACIÓN PREVIA Y CONFIRMACIÓN (#modal-preview)
+             (AUDITORÍA HIPER-PERSONALIZADA GEMINI 2.5 FLASH)
+             ==================================================== -->
+        <div id="modal-preview" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>AUDITORÍA HIPER-PERSONALIZADA DE DECISIÓN</h3>
+                    <span class="stamp-badge stamp-classified">VISTA PREVIA</span>
+                </div>
+
+                <div class="modal-body">
+                    <div style="font-family: var(--font-typewriter); font-size: 0.92rem; background: #efe4ce; padding: 10px; border-left: 3px solid #7c6c54; word-break: break-word;">
+                        <strong>PLAN EVALUADO:</strong> <span id="modal-decree-summary">"..."</span>
+                    </div>
+
+                    <!-- Sector Impact Box -->
+                    <div class="sector-box">
+                        <h5>👥 ANÁLISIS DE IMPACTO POR SECTORES</h5>
+                        <p id="modal-sectors-text">Cargando análisis de sectores...</p>
+                    </div>
+
+                    <!-- Logical Adjustment Breakdown Box -->
+                    <div class="adjustment-box">
+                        <h5>📊 EXPLICACIÓN LÓGICA DEL AJUSTE DE MÉTRICAS</h5>
+                        <p id="modal-adjustment-text">Cargando explicación del ajuste...</p>
+                    </div>
+
+                    <!-- Risk Box -->
+                    <div class="risk-box">
+                        <h5>⚠️ POSIBLES RIESGOS Y EFECTOS COLATERALES</h5>
+                        <p id="modal-risks-text">Cargando riesgos...</p>
+                    </div>
+
+                    <!-- Warning Callout -->
+                    <div class="warning-callout">
+                        "Una vez autorizada esta decisión no podrá cancelarse y el área quedará comprometida durante <span id="modal-weeks-text">1</span> semana(s)."
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="btn-cancel-modal" class="btn-secondary-cancel">
+                        ✏️ REVISAR / MODIFICAR
+                    </button>
+                    <button id="btn-authorize-modal" class="btn-stamp btn-gold">
+                        ✒️ AUTORIZAR Y APLICAR DECISIÓN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====================================================
+             ETAPA 5: PANTALLA FINAL (INFORME HISTÓRICO)
+             ==================================================== -->
+        <section id="stage-5" class="stage hidden">
+            <div class="eval-card">
+                <div class="eval-header">
+                    <div class="stamp-badge" id="eval-stamp">INFORME DE CIERRE</div>
+                    <h2 class="eval-title" id="eval-verdict-title">VEREDICTO HISTÓRICO</h2>
+                    <p id="eval-verdict-sub" style="font-size:0.9rem; color:#544738;">Auditoría final del Consejo de Transición sobre la gestión del Mandato.</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div style="font-size:1.6rem; margin-bottom:4px;">💹</div>
+                        <div class="metric-val" id="eval-econ-pct">0%</div>
+                        <div style="font-size:0.75rem; color:#544738; margin-top:4px;">Estabilidad Social</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div style="font-size:1.6rem; margin-bottom:4px;">💣</div>
+                        <div class="metric-val danger" id="eval-coup-pct">0%</div>
+                        <div style="font-size:0.75rem; color:#544738; margin-top:4px;">Riesgo de Golpe de Estado</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div style="font-size:1.6rem; margin-bottom:4px;">🔥</div>
+                        <div class="metric-val" id="eval-social-pct">0%</div>
+                        <div style="font-size:0.75rem; color:#544738; margin-top:4px;">Riesgo de Revuelta</div>
+                    </div>
+                </div>
+
+                <div class="verdict-box">
+                    <h4 style="border-bottom:1px solid #8c7d67; padding-bottom:6px; margin-bottom:8px;">EVALUACIÓN DEL GABINETE</h4>
+                    <p id="eval-narrative-summary">Analizando expedientes del ministerio...</p>
+                </div>
+
+                <div class="final-stats-table">
+                    <div class="table-row">
+                        <span>Presidente Evaluado:</span>
+                        <strong id="eval-final-president">-</strong>
+                    </div>
+                    <div class="table-row">
+                        <span>Partido Político:</span>
+                        <strong id="eval-final-party">-</strong>
+                    </div>
+                    <div class="table-row">
+                        <span>Semanas Gobernadas:</span>
+                        <strong id="eval-final-weeks">260 / 260</strong>
+                    </div>
+                    <div class="table-row">
+                        <span>Caja Final:</span>
+                        <strong id="eval-final-caja">$0M USD</strong>
+                    </div>
+                    <div class="table-row">
+                        <span>Inflación Final:</span>
+                        <strong id="eval-final-inflacion">0%</strong>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button id="btn-restart" class="btn-stamp btn-gold">
+                        NUEVA PARTIDA (VOLVER A INTENTAR)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

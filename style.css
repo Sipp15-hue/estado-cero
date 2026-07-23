@@ -1,0 +1,1374 @@
+/* ==========================================================================
+   ESTADO CERO: El último en salir que apague la luz
+   ESTÉTICA SEPIA INDUSTRIAL (16:9 PC / 9:16 RESPONSIVO MÓVIL)
+   Con Radio Analógica, Discurso Inaugural, Gemini API & Layout Adaptativo
+   ========================================================================== */
+
+:root {
+    /* Sepia Industrial & Leather Palette */
+    --bg-mahogany: #181310;
+    --bg-desk-leather: #281f18;
+    --paper-parchment: #e5dabf;
+    --paper-dark: #c5b699;
+    --paper-light: #f3ecdb;
+    --ink-black: #1a1613;
+    
+    --brass-gold: #c9a050;
+    --brass-dark: #8c6a2b;
+    --military-green: #374334;
+    --bureaucratic-dark: #241d18;
+    --bakelite-dark: #221a14;
+    
+    --stamp-red: #a32222;
+    --stamp-red-dark: #7a1818;
+    --stamp-blue: #1c3b5e;
+    --stamp-green: #2a5a32;
+
+    /* Party Colors */
+    --party-color: #a32222;
+    
+    /* Typography */
+    --font-official: 'Courier Prime', 'Special Elite', monospace;
+    --font-typewriter: 'Special Elite', monospace;
+    --font-serif-headline: 'Playfair Display', 'Times New Roman', serif;
+    --font-stamp: 'Special Elite', cursive, monospace;
+
+    /* Shadows & Borders */
+    --shadow-dossier: 6px 10px 24px rgba(0, 0, 0, 0.7);
+    --shadow-paper: 4px 6px 14px rgba(0, 0, 0, 0.45);
+    --border-brass: 2px solid var(--brass-gold);
+    --border-folder: 2px solid #5a4939;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    word-break: break-word;
+}
+
+body {
+    background-color: var(--bg-mahogany);
+    color: #ded6c9;
+    font-family: var(--font-official);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(40, 31, 24, 0.85) 0%, rgba(15, 12, 10, 0.98) 100%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.2) 1px, transparent 1px, transparent 2px);
+    background-size: 100% 100%, 100% 4px;
+}
+
+/* Vignette Overlay */
+.bg-vignette {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 140px rgba(0,0,0,0.9);
+    z-index: 999;
+}
+
+/* Widescreen 16:9 Container */
+.app-container {
+    width: 100%;
+    max-width: 1380px;
+    margin: 15px auto;
+    padding: 15px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Stage Visibility & Animations */
+.stage {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.stage.hidden {
+    display: none !important;
+}
+
+.stage.fade-in {
+    animation: fadeInStage 0.4s ease forwards;
+}
+
+@keyframes fadeInStage {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Stamp Badges */
+.stamp-badge {
+    display: inline-block;
+    border: 3px double var(--stamp-red);
+    color: var(--stamp-red);
+    font-family: var(--font-stamp);
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 3px 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transform: rotate(-4deg);
+    user-select: none;
+}
+
+.stamp-badge.stamp-approved {
+    border-color: var(--stamp-green);
+    color: var(--stamp-green);
+    transform: rotate(3deg);
+}
+
+.stamp-badge.stamp-classified {
+    border-color: var(--stamp-red);
+    color: var(--stamp-red);
+    transform: rotate(-5deg);
+}
+
+.stamp-badge.stamp-blue {
+    border-color: var(--stamp-blue);
+    color: var(--stamp-blue);
+    transform: rotate(2deg);
+}
+
+/* Buttons */
+.btn-stamp {
+    background: var(--stamp-red);
+    color: #f7f3eb;
+    font-family: var(--font-stamp);
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 14px 28px;
+    border: 3px solid var(--stamp-red-dark);
+    box-shadow: 4px 5px 0px #110e0c;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.15s ease;
+    display: inline-block;
+    user-select: none;
+    min-height: 48px;
+}
+
+.btn-stamp:hover {
+    background: #b52828;
+    transform: translateY(-2px);
+    box-shadow: 6px 7px 0px #110e0c;
+}
+
+.btn-stamp:active {
+    transform: translateY(2px);
+    box-shadow: 2px 2px 0px #110e0c;
+}
+
+.btn-stamp.btn-block {
+    width: 100%;
+    display: block;
+}
+
+.btn-stamp.btn-gold {
+    background: var(--brass-gold);
+    color: #1a150c;
+    border-color: var(--brass-dark);
+}
+
+.btn-stamp.btn-gold:hover {
+    background: #dbb35e;
+}
+
+/* ==========================================================================
+   ETAPA 1: PANTALLA DE TÍTULO
+   ========================================================================== */
+.title-widescreen-card {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    border: 3px double var(--brass-gold);
+    box-shadow: var(--shadow-dossier);
+    padding: 45px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.map-background-graphic {
+    width: 100%;
+    max-width: 500px;
+    height: 120px;
+    margin: 0 auto 15px auto;
+    opacity: 0.75;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.official-title {
+    font-family: var(--font-typewriter);
+    font-size: 3rem;
+    font-weight: bold;
+    color: #14110e;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.official-subtitle {
+    font-family: var(--font-typewriter);
+    font-size: 1.2rem;
+    color: #4a3e31;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    font-family: var(--font-official);
+    font-size: 1.05rem;
+    color: #3b3228;
+    max-width: 750px;
+    margin: 0 auto 30px auto;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   ETAPA 2: PORTADA DE PERIÓDICO HISTÓRICO
+   ========================================================================== */
+.newspaper-card {
+    background: #f0e6d2;
+    color: #1a1612;
+    border: 3px double #3b3024;
+    padding: 35px;
+    box-shadow: var(--shadow-dossier);
+    font-family: 'Times New Roman', serif;
+}
+
+.newspaper-header {
+    border-bottom: 4px double #1a1612;
+    text-align: center;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.newspaper-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-official);
+    font-size: 0.82rem;
+    border-top: 1px solid #1a1612;
+    border-bottom: 1px solid #1a1612;
+    padding: 4px 0;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.newspaper-main-title {
+    font-family: var(--font-serif-headline);
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.newspaper-sub-headline {
+    font-family: var(--font-official);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #3b3024;
+    margin-bottom: 20px;
+}
+
+.newspaper-columns {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    text-align: justify;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    margin-bottom: 25px;
+}
+
+.newspaper-pic-box {
+    border: 2px solid #1a1612;
+    padding: 10px;
+    background: #e4d7be;
+    text-align: center;
+}
+
+.newspaper-pic-box .pic-graphic {
+    font-size: 4rem;
+    margin-bottom: 8px;
+}
+
+.newspaper-caption {
+    font-family: var(--font-official);
+    font-size: 0.78rem;
+    font-style: italic;
+    color: #4a3e31;
+}
+
+/* ==========================================================================
+   ETAPA 3: CREACIÓN DE MANDATO Y ELECCIÓN DE PARTIDOS
+   ========================================================================== */
+.form-card {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    padding: 35px;
+    box-shadow: var(--shadow-dossier);
+    border: 2px solid #5a4939;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--font-typewriter);
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #1a1613;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.official-input {
+    width: 100%;
+    background: #f3ecdb;
+    color: #14110e;
+    font-family: var(--font-official);
+    font-size: 1.05rem;
+    padding: 12px 14px;
+    border: 2px solid #7c6c54;
+    box-shadow: inset 2px 2px 4px rgba(0,0,0,0.15);
+    outline: none;
+    min-height: 46px;
+}
+
+.official-input:focus {
+    border-color: var(--stamp-red);
+    background: #ffffff;
+}
+
+.color-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.color-opt {
+    background: #d8ccb2;
+    border: 2px solid #7c6c54;
+    padding: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 70px;
+}
+
+.color-opt:hover {
+    background: #e7dcbf;
+    border-color: #3b3024;
+}
+
+.color-opt.active {
+    background: #f3ecdb;
+    border: 2px solid var(--stamp-red);
+    box-shadow: 0 0 0 2px var(--stamp-red);
+}
+
+.color-opt .color-swatch {
+    width: 100%;
+    height: 10px;
+    margin-bottom: 6px;
+    background: var(--c);
+    border: 1px solid rgba(0,0,0,0.3);
+}
+
+.color-opt .color-name {
+    font-weight: bold;
+    font-family: var(--font-typewriter);
+    font-size: 0.92rem;
+    color: #1a1613;
+}
+
+.color-opt .color-trait {
+    font-size: 0.75rem;
+    color: #544738;
+    margin-top: 4px;
+}
+
+/* Alert Box */
+.alert-box {
+    background: #edd5d5;
+    border: 2px solid var(--stamp-red);
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-paper);
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.alert-box.hidden { display: none; }
+
+/* ==========================================================================
+   ETAPA 3-SPEECH: PRIMER DISCURSO INAUGURAL (2 COLUMNAS / 1 COLUMNA MÓVIL)
+   ========================================================================== */
+.speech-card {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    border: 3px double var(--brass-gold);
+    box-shadow: var(--shadow-dossier);
+    padding: 30px;
+}
+
+.speech-header {
+    border-bottom: 2px solid #1a1613;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.speech-stage-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 22px;
+    margin-bottom: 20px;
+}
+
+/* Columna Izquierda: Puntos Guía */
+.speech-guide-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.guide-card-item {
+    background: #efe4ce;
+    border: 1px solid #7c6c54;
+    padding: 14px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.guide-card-item h5 {
+    font-family: var(--font-typewriter);
+    font-size: 0.88rem;
+    color: #1a1613;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    border-bottom: 1px dashed #7c6c54;
+    padding-bottom: 4px;
+}
+
+.guide-card-item p {
+    font-size: 0.8rem;
+    color: #4a3e31;
+    line-height: 1.45;
+}
+
+/* Columna Derecha: Radio de Baquelita & Textarea */
+.speech-input-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Radio Transmisor Analógico Militar de Baquelita */
+.bakelite-radio-panel {
+    background: var(--bakelite-dark);
+    color: #e5dabf;
+    border: 3px double var(--brass-gold);
+    box-shadow: 4px 6px 14px rgba(0,0,0,0.6);
+    padding: 16px;
+    position: relative;
+}
+
+.radio-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #5a4939;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.radio-title-box {
+    font-family: var(--font-typewriter);
+    font-size: 0.85rem;
+    color: var(--brass-gold);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.led-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #443322;
+    border: 1px solid #110e0c;
+    display: inline-block;
+}
+
+.led-indicator.active-on-air {
+    background: #ff2222;
+    box-shadow: 0 0 10px #ff2222;
+    animation: ledPulse 1s infinite;
+}
+
+@keyframes ledPulse {
+    50% { opacity: 0.4; }
+}
+
+.radio-toggle-btn {
+    background: linear-gradient(to bottom, #8c6a2b, #4a3817);
+    color: #fff8eb;
+    font-family: var(--font-typewriter);
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 10px 16px;
+    border: 2px solid var(--brass-gold);
+    cursor: pointer;
+    box-shadow: 2px 3px 0px #110e0c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+}
+
+.radio-toggle-btn:hover {
+    background: linear-gradient(to bottom, #b3883b, #6b5123);
+}
+
+.radio-toggle-btn.transmitting {
+    background: linear-gradient(to bottom, #a32222, #6b1414);
+    border-color: #ff4444;
+}
+
+.radio-spectrum-box {
+    background: #0f0c09;
+    border: 2px inset #3b3024;
+    padding: 6px;
+    margin-bottom: 8px;
+}
+
+.radio-spectrum-canvas {
+    width: 100%;
+    height: 60px;
+    background: #080604;
+    display: block;
+}
+
+.pause-resume-banner {
+    background: #7a1818;
+    color: #ffffff;
+    font-family: var(--font-typewriter);
+    font-size: 0.82rem;
+    padding: 8px 12px;
+    border: 1px solid #ff4444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.pause-resume-banner.hidden { display: none; }
+
+.btn-resume-speech {
+    background: #ff4444;
+    color: #ffffff;
+    font-family: var(--font-typewriter);
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 6px 12px;
+    border: none;
+    cursor: pointer;
+    min-height: 36px;
+}
+
+.speech-paper-container {
+    background: #efe4ce;
+    border: 2px inset #9c8c74;
+    padding: 16px;
+    position: relative;
+}
+
+.speech-textarea {
+    width: 100%;
+    min-height: 160px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-typewriter);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #1a1613;
+    resize: vertical;
+}
+
+.live-counter-bar {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-typewriter);
+    font-size: 0.78rem;
+    color: #544738;
+    border-top: 1px dashed #9c8c74;
+    padding-top: 6px;
+    margin-top: 6px;
+}
+
+/* ==========================================================================
+   ETAPA 4: DESPACHO MINISTERIAL (16:9 PANORÁMICO CON BARRA LATERAL)
+   ========================================================================== */
+.game-header {
+    background: var(--bg-desk-leather);
+    color: #e5dabf;
+    padding: 15px 22px;
+    border: 2px solid var(--brass-gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.party-badge-flag {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--party-color);
+    border: 2px solid #e5dabf;
+}
+
+.president-title {
+    font-family: var(--font-typewriter);
+    font-size: 1.2rem;
+    color: #f7f3eb;
+    letter-spacing: 1px;
+}
+
+.party-title-sub {
+    font-size: 0.82rem;
+    color: var(--brass-gold);
+}
+
+.header-center {
+    text-align: center;
+    flex: 1;
+    min-width: 220px;
+}
+
+.time-counter {
+    font-family: var(--font-typewriter);
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--brass-gold);
+    letter-spacing: 1px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    max-width: 280px;
+    height: 8px;
+    background: #14100c;
+    border: 1px solid #7c6c54;
+    margin: 5px auto 0 auto;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--brass-gold);
+    transition: width 0.3s ease;
+}
+
+.header-right {
+    font-family: var(--font-typewriter);
+    font-size: 0.85rem;
+    background: rgba(0,0,0,0.3);
+    padding: 6px 12px;
+    border: 1px solid var(--brass-gold);
+    color: #e5dabf;
+}
+
+/* Widescreen Desk Grid */
+.widescreen-desk-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 22px;
+}
+
+.sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mobile-stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.stat-card {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    border: 2px solid #7c6c54;
+    padding: 15px;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.35);
+    position: relative;
+}
+
+.stat-card.critical-border {
+    border-color: var(--stamp-red);
+    background: #edd5d5;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.stat-title {
+    font-family: var(--font-typewriter);
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #1a1613;
+}
+
+.critical-tag {
+    font-family: var(--font-stamp);
+    color: var(--stamp-red);
+    font-size: 0.75rem;
+    font-weight: bold;
+    border: 1px solid var(--stamp-red);
+    padding: 1px 4px;
+}
+
+.stat-value {
+    font-family: var(--font-typewriter);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #110e0c;
+    margin-bottom: 6px;
+}
+
+.stat-meter {
+    height: 10px;
+    background: #c5b699;
+    border: 1px solid #6b5a45;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.meter-bar {
+    height: 100%;
+    background: var(--military-green);
+    transition: width 0.4s ease;
+}
+
+.meter-bar.danger-bar { background: var(--stamp-red); }
+.meter-bar.warning-bar { background: #c27d2c; }
+
+.stat-footer {
+    font-size: 0.72rem;
+    color: #544738;
+}
+
+/* Time Control Step Buttons in Sidebar */
+.time-control-group {
+    background: #efe4ce;
+    border: 2px solid #7c6c54;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.time-control-group .group-title {
+    font-family: var(--font-typewriter);
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #1a1613;
+    text-transform: uppercase;
+}
+
+.time-step-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-time-step {
+    background: #3b3024;
+    color: #e5dabf;
+    font-family: var(--font-typewriter);
+    font-size: 0.8rem;
+    padding: 10px;
+    border: 1px solid var(--brass-gold);
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+    transition: background 0.15s ease;
+    min-height: 44px;
+}
+
+.btn-time-step:hover {
+    background: #4f4131;
+    color: #ffffff;
+}
+
+/* Eagle Rescue Sidebar Button */
+.btn-eagle-rescue {
+    background: linear-gradient(to bottom, #d4ab53, #99782e);
+    color: #14100c;
+    font-family: var(--font-typewriter);
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 14px;
+    border: 2px solid var(--brass-gold);
+    cursor: pointer;
+    box-shadow: 3px 4px 8px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+    min-height: 48px;
+}
+
+.btn-eagle-rescue:hover {
+    background: linear-gradient(to bottom, #e2bb61, #b59039);
+    transform: translateY(-2px);
+}
+
+/* Main Decree Desk Workspace */
+.decree-workspace {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    border: 2px solid #5a4939;
+    padding: 24px;
+    box-shadow: var(--shadow-dossier);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+}
+
+.decree-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1a1613;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.decree-title-box h3 {
+    font-family: var(--font-typewriter);
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: #1a1613;
+}
+
+.preset-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.btn-tag {
+    background: #d4c8ad;
+    border: 1px solid #7c6c54;
+    font-family: var(--font-official);
+    font-size: 0.76rem;
+    padding: 6px 10px;
+    cursor: pointer;
+    color: #262019;
+    min-height: 36px;
+}
+
+.btn-tag:hover {
+    background: #e7dcbf;
+    border-color: #1a1613;
+}
+
+.decree-paper-box {
+    position: relative;
+    background: #efe4ce;
+    border: 2px inset #9c8c74;
+    padding: 18px;
+    box-shadow: inset 2px 2px 6px rgba(0,0,0,0.12);
+}
+
+.decree-textarea {
+    width: 100%;
+    min-height: 130px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-typewriter);
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: #1a1613;
+    resize: vertical;
+}
+
+.decree-textarea::placeholder {
+    color: #8c806d;
+    font-style: italic;
+}
+
+.stamp-action-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.stamp-btn-main {
+    background: var(--stamp-red);
+    color: #fcefe6;
+    font-family: var(--font-stamp);
+    font-size: 1.35rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 16px 32px;
+    border: 4px double #5c0f0f;
+    box-shadow: 4px 5px 0px #110e0c;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    flex: 1;
+    min-height: 52px;
+}
+
+.stamp-btn-main:hover {
+    background: #b82828;
+    transform: translateY(-2px);
+}
+
+/* Rubber Stamp Pop-In + Fade-Out Animation */
+.stamp-overlay-anim {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(3);
+    font-family: var(--font-stamp);
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: var(--stamp-red);
+    border: 6px double var(--stamp-red);
+    padding: 10px 30px;
+    text-transform: uppercase;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 100;
+}
+
+.stamp-overlay-anim.trigger-stamp {
+    animation: rubberStampPopFade 1.4s ease-out forwards;
+}
+
+@keyframes rubberStampPopFade {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(-25deg) scale(3); }
+    20% { opacity: 0.95; transform: translate(-50%, -50%) rotate(-10deg) scale(0.95); }
+    30% { transform: translate(-50%, -50%) rotate(-12deg) scale(1.05); }
+    70% { opacity: 0.9; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) rotate(-12deg) scale(1.1); }
+}
+
+/* Gazette Log Panel */
+.log-panel {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    border: 2px solid #5a4939;
+    padding: 18px;
+    box-shadow: var(--shadow-dossier);
+    margin-top: 18px;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #1a1613;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    font-family: var(--font-typewriter);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.btn-mini {
+    background: #d4c8ad;
+    border: 1px solid #7c6c54;
+    font-family: var(--font-official);
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    cursor: pointer;
+    min-height: 32px;
+}
+
+.log-content {
+    max-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-typewriter);
+    font-size: 0.88rem;
+}
+
+.log-entry {
+    background: #efe4ce;
+    padding: 8px 12px;
+    border-left: 3px solid #6b5a45;
+    color: #1a1613;
+    line-height: 1.4;
+}
+
+.log-entry.decree-log {
+    border-left-color: var(--stamp-red);
+    background: #f7ebd9;
+}
+
+.log-entry.critical {
+    border-left-color: var(--stamp-red);
+    background: #edd5d5;
+}
+
+.log-entry.positive {
+    border-left-color: var(--military-green);
+    background: #dbe4d8;
+}
+
+/* ==========================================================================
+   EVALUATION PREVIEW MODAL (#modal-preview) - RESPONSIVO
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(12, 10, 8, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 15px;
+}
+
+.modal-overlay.hidden { display: none !important; }
+
+.modal-content {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    border: 3px double var(--brass-gold);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    width: 100%;
+    max-width: 720px;
+    padding: 24px;
+    position: relative;
+    max-height: 88vh;
+    overflow-y: auto;
+    animation: modalPop 0.3s ease-out forwards;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+    border-bottom: 2px solid #1a1613;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.modal-header h3 {
+    font-family: var(--font-typewriter);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.modal-body {
+    font-family: var(--font-official);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sector-box {
+    background: #fdf6e7;
+    border: 2px solid var(--brass-gold);
+    padding: 12px 16px;
+}
+
+.sector-box h5 {
+    color: var(--brass-dark);
+    font-family: var(--font-typewriter);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.adjustment-box {
+    background: #efe4ce;
+    border: 1px dashed #7c6c54;
+    padding: 12px 16px;
+}
+
+.adjustment-box h5 {
+    color: #3b3024;
+    font-family: var(--font-typewriter);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.risk-box {
+    background: #edd5d5;
+    border: 1px solid var(--stamp-red);
+    padding: 12px 16px;
+}
+
+.risk-box h5 {
+    color: var(--stamp-red);
+    font-family: var(--font-typewriter);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+}
+
+.warning-callout {
+    background: #f7ebd9;
+    border: 2px dashed #9c8c74;
+    padding: 12px;
+    font-family: var(--font-typewriter);
+    font-size: 0.85rem;
+    color: #4a3e31;
+    text-align: center;
+    font-weight: bold;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.btn-secondary-cancel {
+    background: #c5b699;
+    color: #1a1613;
+    font-family: var(--font-typewriter);
+    font-size: 0.92rem;
+    font-weight: bold;
+    padding: 12px 18px;
+    border: 2px solid #6b5a45;
+    cursor: pointer;
+    min-height: 46px;
+}
+
+.btn-secondary-cancel:hover {
+    background: #d8c8aa;
+}
+
+/* ==========================================================================
+   ETAPA 5: PANTALLA FINAL (INFORME HISTÓRICO)
+   ========================================================================== */
+.eval-card {
+    background: var(--paper-parchment);
+    color: var(--ink-black);
+    border: 3px double #3b3024;
+    padding: 35px;
+    box-shadow: var(--shadow-dossier);
+}
+
+.eval-header { text-align: center; margin-bottom: 25px; }
+
+.eval-title {
+    font-family: var(--font-typewriter);
+    font-size: 2.2rem;
+    margin: 10px 0 5px 0;
+    text-transform: uppercase;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    background: #efe4ce;
+    border: 1px solid #8c7d67;
+    padding: 15px;
+    text-align: center;
+}
+
+.metric-card .metric-val {
+    font-family: var(--font-typewriter);
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+.metric-card .metric-val.danger { color: var(--stamp-red); }
+
+.verdict-box {
+    background: #fbf6ec;
+    border: 2px inset #9c8c74;
+    padding: 20px;
+    font-family: var(--font-typewriter);
+    margin-bottom: 25px;
+}
+
+.final-stats-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-typewriter);
+    margin-bottom: 25px;
+    background: #e5dabf;
+    padding: 15px;
+    border: 1px solid #8c7d67;
+}
+
+.final-stats-table .table-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #a89a83;
+    padding-bottom: 4px;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES PARA ADAPTACIÓN MÓVIL TOTAL (@media max-width: 768px & 480px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    .app-container {
+        padding: 8px;
+        margin: 5px auto;
+    }
+
+    .title-widescreen-card {
+        padding: 25px 15px;
+    }
+
+    .official-title {
+        font-size: 2.1rem;
+    }
+
+    .official-subtitle {
+        font-size: 1rem;
+    }
+
+    .newspaper-card {
+        padding: 20px 14px;
+    }
+
+    .newspaper-main-title {
+        font-size: 1.8rem;
+    }
+
+    .newspaper-columns {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .speech-card {
+        padding: 20px 14px;
+    }
+
+    .speech-stage-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .widescreen-desk-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* Compact 2x2 Grid for Indicators on Mobile */
+    .mobile-stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+
+    .decree-workspace {
+        padding: 16px;
+    }
+
+    .modal-content {
+        width: 95vw;
+        padding: 18px 14px;
+        max-height: 86vh;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn-secondary-cancel, .modal-footer .btn-stamp {
+        width: 100%;
+        text-align: center;
+    }
+
+    .stamp-btn-main {
+        font-size: 1.15rem;
+        padding: 14px 20px;
+    }
+
+    .radio-top-bar {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .radio-toggle-btn {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .official-title {
+        font-size: 1.7rem;
+    }
+
+    .color-picker-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
